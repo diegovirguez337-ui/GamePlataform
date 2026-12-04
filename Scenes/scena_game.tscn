@@ -315,35 +315,36 @@ texture = ExtResource("2_7wkm3")
 sources/0 = SubResource("TileSetAtlasSource_yjwu1")
 
 [sub_resource type="Animation" id="Animation_y8lvg"]
-length = 0.001
+length = 3.0000000000000004
+loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("../plataformDesert:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1146, 2)]
+"values": [Vector2(1159, 2)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../plataformDesert2:position")
+tracks/1/path = NodePath(".:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1513, 19)]
+"values": [Vector2(1388, 192)]
 }
 
 [sub_resource type="Animation" id="Animation_mx0bm"]
 resource_name = "move_horizontal"
-length = 10.0
+length = 3.0000000000000004
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -375,11 +376,35 @@ tracks/0/keys = {
 "values": [Vector2(1513, 19), Vector2(1613, 19), Vector2(1613, -71), Vector2(1515, -71), Vector2(1514.1052, 19.263855), Vector2(1631, -67), Vector2(1635, 19)]
 }
 
+[sub_resource type="Animation" id="Animation_88u86"]
+resource_name = "up"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1388, 192), Vector2(1389, 45)]
+}
+
+[sub_resource type="Animation" id="Animation_qd4ia"]
+resource_name = "vertical_plataform"
+length = 3.0000000000000004
+loop_mode = 2
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hyjsu"]
 _data = {
 &"RESET": SubResource("Animation_y8lvg"),
 &"move_horizontal": SubResource("Animation_mx0bm"),
-&"reto_plataform": SubResource("Animation_hyjsu")
+&"reto_plataform": SubResource("Animation_hyjsu"),
+&"up": SubResource("Animation_88u86"),
+&"vertical_plataform": SubResource("Animation_qd4ia")
 }
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_13qdw"]
@@ -390,7 +415,7 @@ position = Vector2(-116, 2)
 
 [node name="Player" parent="." unique_id=1726299483 instance=ExtResource("1_j3hda")]
 z_index = 100
-position = Vector2(-378, 49)
+position = Vector2(751, -90)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1627960738]
 position = Vector2(21, 5)
@@ -445,6 +470,15 @@ position = Vector2(480, -3)
 [node name="Coin10" parent="GroupCoins" unique_id=2120270877 instance=ExtResource("3_jqj13")]
 position = Vector2(-176, 62)
 
+[node name="Coin11" parent="GroupCoins" unique_id=1186047470 instance=ExtResource("3_jqj13")]
+position = Vector2(1133, -50)
+
+[node name="Coin12" parent="GroupCoins" unique_id=1280812439 instance=ExtResource("3_jqj13")]
+position = Vector2(716, -97)
+
+[node name="Coin13" parent="GroupCoins" unique_id=1309034797 instance=ExtResource("3_jqj13")]
+position = Vector2(1133, 124)
+
 [node name="plataform" type="Node2D" parent="." unique_id=92355944]
 position = Vector2(-388, -68)
 
@@ -461,18 +495,25 @@ z_index = 98
 position = Vector2(385, 133)
 
 [node name="plataformDesert" parent="plataform" unique_id=2146286667 instance=ExtResource("5_y8lvg")]
-position = Vector2(1146, 2)
+position = Vector2(1159, 2)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="plataform/plataformDesert" unique_id=744966738]
 libraries/ = SubResource("AnimationLibrary_hyjsu")
-autoplay = &"reto_plataform"
+autoplay = &"move_horizontal"
 
 [node name="plataformDesert2" parent="plataform" unique_id=691015697 instance=ExtResource("5_y8lvg")]
-position = Vector2(1513, 19)
+position = Vector2(1388, 192)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="plataform/plataformDesert2" unique_id=1975452442]
 libraries/ = SubResource("AnimationLibrary_hyjsu")
-autoplay = &"move_horizontal"
+autoplay = &"reto_plataform"
+
+[node name="plataformDesert3" parent="plataform" unique_id=122255590 instance=ExtResource("5_y8lvg")]
+position = Vector2(1388, 192)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="plataform/plataformDesert3" unique_id=1930013968]
+libraries/ = SubResource("AnimationLibrary_hyjsu")
+autoplay = &"up"
 
 [node name="ZonaKill" parent="." unique_id=835956021 instance=ExtResource("5_5jla7")]
 position = Vector2(68, 255)
