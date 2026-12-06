@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://deppdrmacjhbh" path="res://Scenes/plataform_green.tscn" id="4_yjwu1"]
 [ext_resource type="PackedScene" uid="uid://bhm5mcu13x7h2" path="res://Scenes/zona_kill.tscn" id="5_5jla7"]
 [ext_resource type="PackedScene" uid="uid://dleq4w0qapnbq" path="res://Scenes/plataform_desert.tscn" id="5_y8lvg"]
+[ext_resource type="PackedScene" uid="uid://bylvctpe1aosw" path="res://Scenes/live.tscn" id="7_mx0bm"]
+[ext_resource type="PackedScene" uid="uid://w0p4itnuy66y" path="res://Scenes/enemy.tscn" id="8_hyjsu"]
+[ext_resource type="AudioStream" uid="uid://cj6lvs12hupi7" path="res://music/time_for_adventure.mp3" id="9_qd4ia"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xrivr"]
 normal = Vector2(-0.0052082627, -0.9999864)
@@ -520,3 +523,23 @@ position = Vector2(68, 255)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaKill" unique_id=1115174377]
 shape = SubResource("WorldBoundaryShape2D_13qdw")
+
+[node name="Live" parent="." unique_id=835886474 instance=ExtResource("7_mx0bm")]
+
+[node name="enemy" type="Node2D" parent="." unique_id=698193681]
+
+[node name="Enemy" parent="enemy" unique_id=249671689 instance=ExtResource("8_hyjsu")]
+position = Vector2(-290, 61)
+
+[node name="Enemy2" parent="enemy" unique_id=1970499171 instance=ExtResource("8_hyjsu")]
+position = Vector2(-198, -20)
+
+[node name="Enemy3" parent="enemy" unique_id=339900277 instance=ExtResource("8_hyjsu")]
+position = Vector2(118, 58)
+
+[node name="Enemy4" parent="enemy" unique_id=1918124851 instance=ExtResource("8_hyjsu")]
+position = Vector2(354, -34)
+
+[node name="MusicSound" type="AudioStreamPlayer" parent="." unique_id=1065215755]
+stream = ExtResource("9_qd4ia")
+autoplay = true

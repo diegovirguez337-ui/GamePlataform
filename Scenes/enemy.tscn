@@ -1,6 +1,23 @@
 [gd_scene format=3 uid="uid://w0p4itnuy66y"]
 
+[ext_resource type="Script" uid="uid://d3jg1wgfmdegq" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://c5cyivyiymjn8" path="res://sprites/slime_purple.png" id="1_hghv2"]
+[ext_resource type="Shader" uid="uid://c2jg14ww1p6x6" path="res://Scenes/flash.gdshader" id="2_287tu"]
+[ext_resource type="AudioStream" uid="uid://cooscr48j27do" path="res://sounds/explosion.wav" id="3_afpow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hyjsu"]
+resource_local_to_scene = true
+shader = ExtResource("2_287tu")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po0sg"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haro7"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(48, 48, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
 atlas = ExtResource("1_hghv2")
@@ -36,6 +53,17 @@ region = Rect2(72, 24, 24, 24)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hghv2"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po0sg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haro7")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1f0kj")
@@ -74,15 +102,33 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0830c"]
 size = Vector2(14, 9)
 
-[node name="Enemy" type="Node2D" unique_id=189015283]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(16, 10)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=249671689]
+script = ExtResource("1_1f0kj")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=345725735]
+material = SubResource("ShaderMaterial_hyjsu")
 sprite_frames = SubResource("SpriteFrames_hghv2")
-animation = &"idle"
+animation = &"walk"
 autoplay = "idle"
-frame_progress = 0.20197034
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067531744]
 position = Vector2(0, 7.5)
 shape = SubResource("RectangleShape2D_0830c")
+
+[node name="HitArea" type="Area2D" parent="." unique_id=620409093]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=1544409974]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="KillSound" type="AudioStreamPlayer" parent="." unique_id=605164189]
+stream = ExtResource("3_afpow")
+
+[node name="WallDetector" type="RayCast2D" parent="." unique_id=1445627893]
+target_position = Vector2(20, 0)
+
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

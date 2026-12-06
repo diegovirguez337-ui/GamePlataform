@@ -7,7 +7,8 @@ const JUMP_VELOCITY = -300.0
 #Crear una referencia al nodo de animación
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-
+func _ready() -> void:
+	set_meta("spawn", global_position)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -17,6 +18,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("SALTAR") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		$jump.play()
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -30,13 +32,16 @@ func _physics_process(delta: float) -> void:
 	#Controlar la direccion hacia donde mira el pj
 	if direction != 0:
 		animated_sprite_2d.flip_h = direction < 0
-	
+
 	#Llamar animaciones de salto y movimiento
 	if not is_on_floor():
 		animated_sprite_2d.play("jump")
+
 	elif direction != 0: 
 		animated_sprite_2d.play("run")
 	else:
 		animated_sprite_2d.play("idle")
+	
+
 	
 	move_and_slide()

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bylvctpe1aosw"]
+
+[ext_resource type="Script" uid="uid://cldj6wjjlw0us" path="res://live.gd" id="1_ayxu6"]
+
+[node name="Live" type="CanvasLayer" unique_id=835886474]
+script = ExtResource("1_ayxu6")
+
+[node name="CountLives" type="Label" parent="." unique_id=192425307]
+offset_right = 37.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 32
+text = "3
+"
+
+[node name="LiveTimer" type="Timer" parent="." unique_id=386738471]
+
+[connection signal="timeout" from="LiveTimer" to="." method="_on_live_timer_timeout"]

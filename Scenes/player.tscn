@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://colexvtlnndw4" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://cl1lhrgyi5j4a" path="res://sprites/knight.png" id="1_v0iea"]
+[ext_resource type="AudioStream" uid="uid://bphysswh80tvk" path="res://sounds/jump.wav" id="3_6t5aa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_v0iea")
@@ -220,7 +221,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ypfnu"]
 radius = 5.0990195
 
-[node name="Player" type="CharacterBody2D" unique_id=1726299483]
+[node name="Player" type="CharacterBody2D" unique_id=1726299483 groups=["player"]]
 script = ExtResource("1_cvnsp")
 metadata/_edit_group_ = true
 
@@ -235,3 +236,7 @@ frame_progress = 1.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1026201691]
 position = Vector2(-10, 13)
 shape = SubResource("CircleShape2D_ypfnu")
+
+[node name="jump" type="AudioStreamPlayer" parent="." unique_id=921139835]
+stream = ExtResource("3_6t5aa")
+volume_db = 0.1
