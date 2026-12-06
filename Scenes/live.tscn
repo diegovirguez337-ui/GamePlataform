@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bylvctpe1aosw"]
 
-[ext_resource type="Script" uid="uid://cldj6wjjlw0us" path="res://live.gd" id="1_ayxu6"]
+[ext_resource type="Script" uid="uid://cldj6wjjlw0us" path="res://Scripts/live.gd" id="1_ayxu6"]
 
 [node name="Live" type="CanvasLayer" unique_id=835886474]
 script = ExtResource("1_ayxu6")
